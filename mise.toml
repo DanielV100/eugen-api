@@ -1,0 +1,8 @@
+[tools]
+python = "latest"
+
+[tasks]
+setup = """
+pip install --upgrade pip
+pip install -r requirements.txt
+"""
