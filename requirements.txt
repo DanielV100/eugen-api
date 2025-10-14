@@ -3,3 +3,4 @@ python-dotenv==1.1.1
 uvicorn==0.37.0
 pymilvus==2.6.2
 milvus-lite==2.5.1
+openai==2.3.0

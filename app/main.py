@@ -1,25 +1,27 @@
+from __future__ import annotations
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from app.api.v1.lab import notebooks
 
-load_dotenv()  
+load_dotenv()
 
-#### APP CONFIG ####
-APP_NAME = os.getenv("APP_NAME")
-API_PREFIX = os.getenv("API_PREFIX")
-CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS").split(",") if o.strip()]
+from app.core import config
+from app.api.v1.lab import notebooks, search
 
-app = FastAPI(title=APP_NAME)
+app = FastAPI(title=config.APP_NAME)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=config.CORS_ORIGINS if config.CORS_ORIGINS != ["*"] else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-#### LAB ROUTES ####
-app.include_router(notebooks.router, prefix=API_PREFIX+"/lab", tags=["lab"])
+app.include_router(notebooks.router, prefix=config.API_PREFIX+"/lab", tags=["lab"])
+app.include_router(search.router, prefix=config.API_PREFIX)
+
+@app.get("/health", tags=["system"])
+def health():
+    return {"status": "ok", "app": config.APP_NAME}

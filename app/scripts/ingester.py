@@ -10,6 +10,7 @@ import os
 import re
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Tuple
+from app.services.embeddings import embed_documents, embedding_dim
 
 from pymilvus import DataType, MilvusClient
 
@@ -287,7 +288,7 @@ def main() -> None:
     log.info("Milvus target: %s", f"remote {args.uri}" if args.uri else f"Lite DB '{args.db}'")
 
     # Schema / index
-    dim = 768
+    dim = embedding_dim()
     ensure_collection(client, args.collection, dim=dim, drop=args.drop, metric=args.metric)
 
     # Embed + insert
@@ -297,7 +298,7 @@ def main() -> None:
 
     for batch in chunked(spvs, args.batch):
         texts = [build_semantic_text(spv) for spv in batch]
-        embs = embedder.encode_documents(texts)
+        embs = embed_documents(texts)
 
         rows: List[Dict[str, Any]] = []
         for spv, emb in zip(batch, embs):

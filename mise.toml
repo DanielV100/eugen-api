@@ -9,4 +9,4 @@ install = "pip install --upgrade pip && pip install -r requirements.txt"
 dev = "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
 
 # mise run ingest to ingest the sample notebooks dataset
-ingest = "python app/scripts/ingester.py --json app/data/notebooks.json --collection notebooks --db milvus.db --drop -v"
+ingest = "python -m app.scripts.ingester --json app/data/notebooks.json --collection notebooks --db milvus.db --drop -v"
