@@ -2,7 +2,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-import time
+from app.api.v1.lab import notebooks
 
 load_dotenv()  
 
@@ -20,3 +20,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+#### LAB ROUTES ####
+app.include_router(notebooks.router, prefix=API_PREFIX+"/lab", tags=["lab"])

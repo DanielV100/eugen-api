@@ -2,8 +2,11 @@
 python = "latest"
 
 [tasks]
-# mise run setup to install all dependencies
-setup = "pip install --upgrade pip && pip install -r requirements.txt"
+# mise run install to install all dependencies
+install = "pip install --upgrade pip && pip install -r requirements.txt"
 
 # mise run dev to start the development server
 dev = "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+# mise run ingest to ingest the sample notebooks dataset
+ingest = "python app/scripts/ingester.py --json app/data/notebooks.json --collection notebooks --db milvus.db --drop -v"
