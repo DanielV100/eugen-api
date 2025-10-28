@@ -32,5 +32,8 @@ EMBED_PROVIDER = _env_str("EMBEDDINGS_PROVIDER", "openai")
 OPENAI_MODEL   = _env_str("OPENAI_EMBEDDINGS_MODEL", "text-embedding-3-small")
 OPENAI_KEY     = _env_str("OPENAI_API_KEY", "")
 
+# LLM 
+RESPONSES_MODEL = _env_str("RESPONSES_MODEL", "gpt-5-nano")
+
 # CORS (used by main.py)
 CORS_ORIGINS   = [o.strip() for o in _env_str("CORS_ORIGINS", "*").split(",") if o.strip()]

@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from app.core import config
-from app.api.v1.lab import notebooks, search
+from app.api.v1.lab import notebooks, search, advisor
+
 
 app = FastAPI(title=config.APP_NAME)
 
@@ -21,6 +22,7 @@ app.add_middleware(
 
 app.include_router(notebooks.router, prefix=config.API_PREFIX+"/lab", tags=["lab"])
 app.include_router(search.router, prefix=config.API_PREFIX)
+app.include_router(advisor.router, prefix=config.API_PREFIX)
 
 @app.get("/health", tags=["system"])
 def health():
